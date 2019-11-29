@@ -328,9 +328,12 @@ Voor de legend heb ik inspiratie opgedaan van Laurens zijn scatterplot voorbeeld
 Voorheen dacht ik dat "update" ook net zoals ik al had gelezen over enter() en exit() een soortgelijke ingebouwde method was die je op de data kon toepassen. Echter begreep ik het concept nog niet helemaal. Enter begreep ik wel redelijk, maar de rest nog niet. Ik ben veel video's gaan kijken omdat ik merkte dat anderen het ook nog niet helemaal begrepen. 
 
 Op een nacht kon ik maar niet in slaap komen en bleef ik maar draaien, toen besloot ik na vele pogingen maar een video te zoeken waarin update enter en exit werd uitgelegd. De eerste paar video's begreep ik nog niet helemaal omdat het gepaard ging met overcomplexe voorbeelden. Daarna werd alles in een keer duidelijk door één video, namelijk deze:
+[Video](https://www.youtube.com/watch?v=OZXYk_bgQGQ&t=1s)
 
+Vervolgens was het mij duidelijk dat update gewoon niks anders is dan het letterlijk selecteren van de bestaande circles als die er zijn om ze vervolgens te updaten naar de passende nieuwe data. Is de selectie circles leeg, dan wordt er door data(...data).enter() gezorgd dat er voor elk object in de data iets gaat gebeuren. In mijn geval dus dat er een nieuwe cirkel wordt aangemaakt.
 
- enter() .exit() .remove()
+ ### enter() .exit() .remove()
+
 
 ```javascript
 function drawCircles(data) {
@@ -388,16 +391,20 @@ circles
       });
 
 ```
-
+### .enter()
+Voor elke data item waar nog geen circle voor is in de dom, zorgt enter() ervoor dat er in dit geval een circle wordt aangemaakt.
 ```javascript
-
+circles.data(data).enter()
+      .append("circle")
+.... zelfde verhaal
 ```
 
+
+
+### .exit()
+Als er minder data is dan dat er circles zijn in de dom, zorgt .exit() .remove() ervoor dat de circles die overblijven worden verwijdert uit de dom.
+
 ```javascript
-
+ circles.data(data).exit()
+      .remove()
 ```
-
-
-
-* update pattern
-* enter exit() 
