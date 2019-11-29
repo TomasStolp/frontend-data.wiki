@@ -45,9 +45,35 @@ const pathGenerator = geoPath().projection(projection);
 ```
 ```javascript
 
+ Promise.all([
+    tsv('https://unpkg.com/world-atlas@1.1.4/world/50m.tsv'),
+    json('https://unpkg.com/world-atlas@1.1.4/world/50m.json')
+  ]).then(([tsvData, topoJSONdata]) => {
+
+    
+    drawMap(tsvData, topoJSONdata)
+
 ```
 ```javascript
+function drawMap(tsvData, topoJSONdata) {
+    const countryName = tsvData.reduce((accumulator, row) => {
 
+      accumulator[row.iso_n3] = row.name;
+
+      return accumulator;
+    }, {});
+
+
+
+    const country = feature(topoJSONdata, topoJSONdata.objects.countries);
+    g.selectAll('path')
+      .data(country.features)
+      .enter()
+      .append('path')
+      .attr('class', 'country')
+      .attr('d', d => pathGenerator(d))
+
+   ....
 ```
 ```javascript
 
@@ -296,9 +322,82 @@ Voor de legend heb ik inspiratie opgedaan van Laurens zijn scatterplot voorbeeld
   }
 ```
 
+
+## Update pattern
+
+Voorheen dacht ik dat "update" ook net zoals ik al had gelezen over enter() en exit() een soortgelijke ingebouwde method was die je op de data kon toepassen. Echter begreep ik het concept nog niet helemaal. Enter begreep ik wel redelijk, maar de rest nog niet. Ik ben veel video's gaan kijken omdat ik merkte dat anderen het ook nog niet helemaal begrepen. 
+
+Op een nacht kon ik maar niet in slaap komen en bleef ik maar draaien, toen besloot ik na vele pogingen maar een video te zoeken waarin update enter en exit werd uitgelegd. De eerste paar video's begreep ik nog niet helemaal omdat het gepaard ging met overcomplexe voorbeelden. Daarna werd alles in een keer duidelijk door één video, namelijk deze:
+
+
+ enter() .exit() .remove()
+
+```javascript
+function drawCircles(data) {
+  ...
+
+```
+```javascript
+
+const circles = g.selectAll('circle');
+
+    circles.data(data)
+      .transition()
+        .delay((d, i)=>{
+          return i * 1;
+        })
+        .duration(700)
+        .ease(d3.easeQuadOut)
+        .attr("transform", function (d) {
+          return "translate(" + projection([
+            d.long,
+            d.lat
+          ]) + ")";
+        })
+        .style('fill', function (d) {
+          return colorscale(d.weaponFunction)
+        })
+      .attr("r", 1);
+```
+
+```javascript
+
+circles
+      .on('mouseenter', weaponTip.show)
+      .on('mouseleave', weaponTip.hide)
+      .on('click', function (d) {
+
+        // console.log(d3.select(this.parentNode))
+        d3.select('.sidebar-wrapper')
+          .select('text')
+          .data(places)
+          .text(d.title);
+
+        d3.select('#heritage-place')
+          .text(function () {
+            return `Land van geografische herkomst: ${ d.plaatsnaam }`;
+          });
+
+        d3.select('#content').select('.img')
+          .attr('xlink:href', d.picturePath)
+
+
+        console.log(d.title);
+
+
+      });
+
+```
+
 ```javascript
 
 ```
+
+```javascript
+
+```
+
+
 
 * update pattern
 * enter exit() 
