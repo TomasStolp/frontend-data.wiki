@@ -7,12 +7,13 @@ Ik liep er namelijk tegenaan dat er op bepaalde plekken erg veel punten waren ge
 
 Daarom wilde ik hier een oplossing voor bedenken. Die oplossing was echter moeilijker te realiseren dan aanvankelijk gedacht. Ik had wel een idee in mijn hoofd, dat de circles kleiner moesten worden op het moment dat de gebruiker inzoomt. Maar toen ik ging zoeken naar soortgelijke oplossingen raakte ik al snel de weg kwijt. Dit kwam door de verschillende soorten versies van d3 en daardoor de manier waarop je zoom settings en algemeen behavior kunt toevoegen aan dat soort events.
 
-Ik kwam er op een goed moment achter bij de documentatie van Mike Bostock dat er een functie ```javascript scaleExtent([]) ``` was. Met deze functie / method kun je een limiet
+Ik kwam er op een goed moment achter bij de documentatie van Mike Bostock dat er een functie ```javascript scaleExtent([]) ``` was. Met deze functie / method kun je een limiet toevoegen op de factor waarmee de gebruiker kan inzoomen. Vervolgens
 
 
 
 ## Tooltip
 ![hover](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/mouseenter-tooltip.gif)
+De gebruiker kan over de circles heen hoveren waardoor de titel van het object als tooltip verschijnt. Hiervoor heb ik een package gebruikt [d3-tip](https://www.npmjs.com/package/d3-tip)
 
 ## Details objecten
 ![object details](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/on-click-update-sidebar-details.gif)
