@@ -5,7 +5,9 @@ Een kaart is een spatiale data visualisatie. Daar hoort exploratie ook bij. Je k
 
 Ik liep er namelijk tegenaan dat er op bepaalde plekken erg veel punten waren geplot. Zoveel dat ze elkaar gingen overlappen. Dat is op het eerste gezicht geen probleem, maar op het moment dat de gebruiker gaat inzoomen op een land, behouden de cirkels in de praktijk dezelfde radius, maar dat betekent dat als je inzoomt de cirkel dat deze groter lijkt te worden. Met andere woorden, de cirkels schalen niet mee op het moment dat de gebruiker inzoomt wat erin resulteert dat de cirkels elkaar blijven overlappen. Zo kun je het onderscheid tussen verschillende objecten slecht tot niet zien. 
 
-Daarom wilde ik hier een oplossing voor bedenken. Die oplossing was echter moeilijker te realiseren dan aanvankelijk gedacht. Ik had wel een idee in mijn hoofd, dat de circles kleiner moesten worden op het moment dat de gebruiker inzoomt. Maar toen ik ging zoeken naar soortgelijke oplossingen raakte ik al snel de weg kwijt. Di
+Daarom wilde ik hier een oplossing voor bedenken. Die oplossing was echter moeilijker te realiseren dan aanvankelijk gedacht. Ik had wel een idee in mijn hoofd, dat de circles kleiner moesten worden op het moment dat de gebruiker inzoomt. Maar toen ik ging zoeken naar soortgelijke oplossingen raakte ik al snel de weg kwijt. Dit kwam door de verschillende soorten versies van d3 en daardoor de manier waarop je zoom settings en algemeen behavior kunt toevoegen aan dat soort events.
+
+Ik kwam er op een goed moment achter bij de documentatie van Mike Bostock dat er een functie ```javascript scaleExtent([]) ``` was. Met deze functie / method kun je een limiet
 
 
 
