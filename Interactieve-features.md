@@ -13,13 +13,18 @@ Ik kwam er op een goed moment achter bij de documentatie van Mike Bostock dat er
 
 ## Tooltip
 ![hover](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/mouseenter-tooltip.gif)
-De gebruiker kan over de circles heen hoveren waardoor de titel van het object als tooltip verschijnt. Hiervoor heb ik een package gebruikt [d3-tip](https://www.npmjs.com/package/d3-tip)
+
+De gebruiker kan over de circles heen hoveren waardoor de titel van het object als tooltip verschijnt. Hiervoor heb ik een package gebruikt [d3-tip](https://www.npmjs.com/package/d3-tip).
 
 ## Details objecten
 ![object details](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/on-click-update-sidebar-details.gif)
 
+Op het moment dat de gebruiker klikt op een object op de kaart, verschijnen er details aan de rechterkant van de pagina. Ik laat de sidebar al vanaf het begin zien met daarin ook de labels zodat de gebruiker kan al kan zien dat daar mogelijk iets kan komen. Daarom moet er een mogelijkheid tot interactie zijn.
+
 ## Filteren
 https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-legend-active-pointer-hover.gif
+
+De gebruiker kan filteren op functionele wapencategorieën door op de legenda labels te klikken. De legenda item waarvan de objecten momenteel weergeven worden is gehighlight. Althans, de overige legenda items hebben een lagere opacity dan de legenda item die actief is. Daardoor ziet de gebruiker duidelijk welke actief is. Vervolgens heb ik ook nog een cursor:pointer toegevoegd op alle legenda items behalve de actieve zodat de gebruiker ziet dat ze alleen op de niet geselecteerde items kunnen drukken.
 
 ### Update filteren
 ![update](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/update-transition-legend-active.gif)
