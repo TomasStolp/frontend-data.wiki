@@ -96,60 +96,10 @@ function drawMap(tsvData, topoJSONdata) {
 
    ....
 ```
-```javascript
+Hier worden landen aangemaakt per land object uit de data.
 
-```
-```javascript
 
-```
-```javascript
 
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
-```javascript
-
-```
 
 ## Eigen code
 
@@ -177,6 +127,10 @@ function initD3(places) {
 }
 ```
 
+Met getData wacht ik de data af en alles wat tussendoor met de data doe. Wat ik precies met de data doe kun je hier vinden: [Link](https://github.com/TomasS666/functional-programming/wiki/Functional-programming-in-mijn-project).
+
+Daarna call ik de functie initD3 waaraan ik de data pass.
+
 ```javascript
 
  const weaponGroups = d3.nest()
@@ -185,6 +139,8 @@ function initD3(places) {
     })
     .entries(places);
 ```
+
+Hier nest ik de data per categorie. Dat wil ik doen zodat ik de data kan groeperen per wapenfunctie. Als ik dan later op een legenda item klik, kan ik deze vergelijken met de categorie groepen en vervolgens die categorie groep meegeven aan update / drawcircles functie.
 
 ```javascript
 // More of my own stuff
@@ -247,6 +203,10 @@ function initD3(places) {
   }
 
 ```
+Hierboven heb ik een functie geschreven die de sidebar maakt waarin later de details van het aangeklikte object te zien zijn.
+
+Ik maak daar al een text element aan voor de titel, het land van herkomst en de plaats van herkomst. Daarnaast maak ik een img aan die ik later update met het pad naar de afbeelding op de server.
+
 
 Voor de legend heb ik inspiratie opgedaan van Laurens zijn scatterplot voorbeeld. Maar het moeilijkste gedeelte wat ik al had getackeld bij functional programming was het fixen van de colorscale 
 
