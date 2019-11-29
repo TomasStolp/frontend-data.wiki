@@ -24,11 +24,13 @@ Op het moment dat de gebruiker klikt op een object op de kaart, verschijnen er d
 ## Filteren
 https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-legend-active-pointer-hover.gif
 
-De gebruiker kan filteren op functionele wapencategorieën door op de legenda labels te klikken. De legenda item waarvan de objecten momenteel weergeven worden is gehighlight. Althans, de overige legenda items hebben een lagere opacity dan de legenda item die actief is. Daardoor ziet de gebruiker duidelijk welke actief is. Vervolgens heb ik ook nog een cursor:pointer toegevoegd op alle legenda items behalve de actieve zodat de gebruiker ziet dat ze alleen op de niet geselecteerde items kunnen drukken.
+De gebruiker kan filteren op functionele wapencategorieën door op de legenda labels te klikken. De legenda item waarvan de objecten momenteel weergeven worden is gehighlight. Althans, de overige legenda items hebben een lagere opacity dan de legenda item die actief is. 
+
+![legend-item highlight](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-active-others-remove-class.gif)
+
+Daardoor ziet de gebruiker duidelijk welke actief is. Vervolgens heb ik ook nog een cursor:pointer toegevoegd op alle legenda items behalve de actieve zodat de gebruiker ziet dat ze alleen op de niet geselecteerde items kunnen drukken.
 
 ### Update filteren
 ![update](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/update-transition-legend-active.gif)
 
-
-## Legend category highlighting on click
-![legend-item highlight](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-active-others-remove-class.gif)
+Op het moment dat de gebruiker van categorie wisselt, kun je nu duidelijk het update pattern in mijn code zien. Er zit namelijk een transition op de update. Je kunt gelijk zien dat een aantal circles verplaatsen en van kleur veranderen.
