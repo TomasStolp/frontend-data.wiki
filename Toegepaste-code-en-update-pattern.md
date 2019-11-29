@@ -153,6 +153,9 @@ function drawMap(tsvData, topoJSONdata) {
 
 ## Eigen code
 
+Link naar eerder gebruikte helper functies: [mijn helper functies](https://github.com/TomasS666/functional-programming/wiki/Functional-programming-in-mijn-project)
+
+
 ```javascript
 
 
