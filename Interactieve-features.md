@@ -1,9 +1,22 @@
-## Zooming & drag
+## Zooming, circle scaling on zoom & drag
+![zooming](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/zoom-scale.gif)
 
-### Zooming circle
+Een kaart is een spatiale data visualisatie. Daar hoort exploratie ook bij. Je kunt hele interessante inzichten krijgen op een afstand, maar je wilt de gebruiker natuurlijk ook de mogelijkheid geven om te exploreren en meer in detail te treden. Daarom heb ik gebruik gemaakt van zoomen en dragen. Dit event zat al in het [voorbeeld van Curran Kelleher](https://www.youtube.com/watch?v=9ZB1EgaJnBU), maar daar heb ik nog een aantal dingen aan getweakt.
+
+Ik liep er namelijk tegenaan dat er op bepaalde plekken erg veel punten waren geplot. Zoveel dat ze elkaar gingen overlappen. Dat is op het eerste gezicht geen probleem, maar op het moment dat de gebruiker gaat inzoomen op een land, behouden de cirkels in de praktijk dezelfde radius, maar dat betekent dat als je inzoomt de cirkel dat deze groter lijkt te worden. Met andere woorden, de cirkels schalen niet mee op het moment dat de gebruiker inzoomt wat erin resulteert dat de cirkels elkaar blijven overlappen. Zo kun je het onderscheid tussen verschillende objecten slecht tot niet zien. Daarom 
 
 ## Tooltip
-
-## Filteren
+![hover](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/mouseenter-tooltip.gif)
 
 ## Details objecten
+![object details](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/on-click-update-sidebar-details.gif)
+
+## Filteren
+https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-legend-active-pointer-hover.gif
+
+### Update filteren
+![update](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/update-transition-legend-active.gif)
+
+
+## Legend category highlighting on click
+![legend-item highlight](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/click-active-others-remove-class.gif)
