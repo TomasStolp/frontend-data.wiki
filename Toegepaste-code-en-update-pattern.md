@@ -3,38 +3,50 @@ Aan het begin ben ik met d3 aan de slag gegaan binnen Vizhub. Het fijne van Vizh
 
 Dus ging ik een alternatief zoeken, want er moesten wel mensen zijn in de klas die dit probleem ook hadden ondervonden. Toen kwam ik bij Lennart uit die vertelde dat hij parcel gebruikte. Hij liet mij even zien dat de setup super makkelijk is en dat het precies doet wat ik nodig heb. Daarna werkte alles. Maar ik had nog geen rekening gehouden met de alle objecten die ik inlaad uit de modules van d3. Die deden namelijk vrij weinig, omdat ik mijn cdn nog in de index.html had staan.
 
+Toen ben ik gaan kijken hoe je d3 wel modulair kunt inladen. Dat vond ik nog vrij lastig. Ik kreeg veel errors gedurende een te lange tijd dat ik ermee bezig was. Uiteindelijk was het mij bijna gelukt. Ik importeerde namelijk alle losse modules, maar om d3-tip te initialiseren (wat niet direct bij d3 hoort) heb je het d3 context nodig. En d3 zelf laadde ik niet in. Hoe ik hieromheen kon? Ik weet het niet, ik heb alles geprobeerd, maar op een goed moment was het beter om mij ervan af te zetten. Ik was dichtbij, maar het kostte mij teveel tijd.
+
+Ik heb er wel veel van geleerd en als ik klaar ben in Leiden, wil ik nog wel graag weten waar het precies fout ging.
+
 ## D3 toegevoegde code
 
 ## Extern gebruikte code
+
+Voorbeeld van Curran Kelleher: [https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s](https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s)
+
 ```javascript
-// Two lines from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
+
 const projection = geoFahey();
 const pathGenerator = geoPath().projection(projection);
 ```
+Laadt de map projection in en een pathgenerator.
 
 
 
-
+Idee van Ramon en mij samen
 ```javascript
   const colorscale = d3.scaleOrdinal()
     .domain(cats)
     .range(d3.schemeCategory10);
 ```
+Ik geef alle categorieën mee aan de domain, vervolgens geef ik schemeCategory10 mee aan de range. Ik gebruik scaleOrdinal omdat een ordinale variabele is.
 
+Voorbeeld van Curran Kelleher: [https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s](https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s)
 
 ```javascript
-// from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
   g.append('path')
     .attr('class', 'sphere')
     .attr('d', pathGenerator({
       type: 'Sphere'
     }));
 ```
+
+Hier wordt de sphere in de main group gegooid.
+
+Voorbeeld van Curran Kelleher: [https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s](https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s)
+
+Heel erg geholpen door Lennart met de zoom factor op alle circles.
+
 ```javascript
-/* from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
-     Big credits to Lennart. Thanks to him I can put a limit on zooming and on zoom, 
-     the circles will scale according to a factor I couldn't figure out. 
-  */
   svg.call(zoom().scaleExtent([1, 40]).on('zoom', () => {
 
     g.attr('transform', event.transform);
@@ -43,6 +55,10 @@ const pathGenerator = geoPath().projection(projection);
 
   }));
 ```
+Er zit een scaleExtent() op de zoom call. Die zorgt voor een limiet op de factor waarmee de gebruiker in en uit kan zoomen. De huidige hoeveelheid waarmee de gebruiker is ingezoomd sla ik op in de zoomLevel variabele. Daarna gebruik ik een formule waar Lennart mij ook bij heeft geholpen. Alleen de waardes zijn wat getweaked, er is vast een betere formule voor, maar die heb ik niet meer kunnen vinden. Overal waar ik mogelijk mijn oplossing vindt, wordt ik verblind door de overcomplexiteit van de voorbeelden. Daardoorheen kijken gaat soms goed, maar soms ook totaal niet. Maar voor nu vind ik dat het wel het gewenste resultaat geeft. 
+
+Voorbeeld van Curran Kelleher: [https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s](https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s)
+
 ```javascript
 
  Promise.all([
@@ -54,6 +70,11 @@ const pathGenerator = geoPath().projection(projection);
     drawMap(tsvData, topoJSONdata)
 
 ```
+
+Hier haal ik alle landen in dankzij de tutorial van Curran. Hij wacht op twee pending promises waarna de drawMap functie wordt aangeroepen zodra de data klaar is en de promise is resolved.
+
+Voorbeeld van Curran Kelleher: [https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s](https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s)
+
 ```javascript
 function drawMap(tsvData, topoJSONdata) {
     const countryName = tsvData.reduce((accumulator, row) => {
