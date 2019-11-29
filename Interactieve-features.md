@@ -3,7 +3,11 @@
 
 Een kaart is een spatiale data visualisatie. Daar hoort exploratie ook bij. Je kunt hele interessante inzichten krijgen op een afstand, maar je wilt de gebruiker natuurlijk ook de mogelijkheid geven om te exploreren en meer in detail te treden. Daarom heb ik gebruik gemaakt van zoomen en dragen. Dit event zat al in het [voorbeeld van Curran Kelleher](https://www.youtube.com/watch?v=9ZB1EgaJnBU), maar daar heb ik nog een aantal dingen aan getweakt.
 
-Ik liep er namelijk tegenaan dat er op bepaalde plekken erg veel punten waren geplot. Zoveel dat ze elkaar gingen overlappen. Dat is op het eerste gezicht geen probleem, maar op het moment dat de gebruiker gaat inzoomen op een land, behouden de cirkels in de praktijk dezelfde radius, maar dat betekent dat als je inzoomt de cirkel dat deze groter lijkt te worden. Met andere woorden, de cirkels schalen niet mee op het moment dat de gebruiker inzoomt wat erin resulteert dat de cirkels elkaar blijven overlappen. Zo kun je het onderscheid tussen verschillende objecten slecht tot niet zien. Daarom 
+Ik liep er namelijk tegenaan dat er op bepaalde plekken erg veel punten waren geplot. Zoveel dat ze elkaar gingen overlappen. Dat is op het eerste gezicht geen probleem, maar op het moment dat de gebruiker gaat inzoomen op een land, behouden de cirkels in de praktijk dezelfde radius, maar dat betekent dat als je inzoomt de cirkel dat deze groter lijkt te worden. Met andere woorden, de cirkels schalen niet mee op het moment dat de gebruiker inzoomt wat erin resulteert dat de cirkels elkaar blijven overlappen. Zo kun je het onderscheid tussen verschillende objecten slecht tot niet zien. 
+
+Daarom wilde ik hier een oplossing voor bedenken. Die oplossing was echter moeilijker te realiseren dan aanvankelijk gedacht. Ik had wel een idee in mijn hoofd, dat de circles kleiner moesten worden op het moment dat de gebruiker inzoomt. Maar toen ik ging zoeken naar soortgelijke oplossingen raakte ik al snel de weg kwijt. Di
+
+
 
 ## Tooltip
 ![hover](https://github.com/TomasS666/frontend-data/blob/master/wiki/images/mouseenter-tooltip.gif)
