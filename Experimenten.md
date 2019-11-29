@@ -1,0 +1,171 @@
+## Mijn svg experiment
+![svg experiment](https://github.com/TomasS666/functional-programming/blob/master/wiki/svg-Experiment.png)
+
+## D3
+D3.js is een javascript library waarmee je o.a. data kunt binden aan html elementen (svg met name).
+D3 is bekend om een library waarmee je datavisualisaties kunt maken. Maar is alles behalve alleen dat. Je kunt er ook data mee preppen, transformeren, converteren, inladen, etc.
+
+## Tutorial - Smiley
+Ik heb een tutorial gevolgd van Curran. Daarbij laat hij zien hoe je een smiley maakt in svg. En hoe je de wenkbrauwen kunt animeren.
+![smiley](https://github.com/TomasS666/functional-programming/blob/master/wiki/smiley.png)
+
+Credit: [Curran Kelleher](https://www.youtube.com/watch?v=-RQWC4I2I1s&t=234s)
+[Link naar demo](https://vizhub.com/TomasS666/a2280788b3f141f7933ccf020f618668)
+
+## Tutorial - Map 
+Toen ben ik verder gegaan met de tutorial van Curran. Maar dan met een iets praktischer voorbeeld. Namelijk het genereren van een kaart in svg. Ik volg de stappen nog ongeveer, maar echte diepgang moet ik nog vinden.
+![map](https://github.com/TomasS666/functional-programming/blob/master/wiki/map.png)
+[Link naar demo](https://vizhub.com/TomasS666/c5a46b6ed62547c5b090b6e10c649e09)
+
+## Uiteindelijke datavis
+
+Het merendeel van de code heb ik niet zelf geschreven. Ik heb een tutorial gevolgd waarbij een map wordt gecreëerd. Bij het binnenhalen van de data en het doorgeven aan de functie en het ophalen van de waarden heb ik mijzelf en Ramon geholpen, bij het plotten van de circles op de kaart wat ik het meest lastige vond heeft Ramon mij geholpen. Dit stuk had hij van een blog. Ik ben achteraf beter gaan kijken naar wat er precies gebeurt. Het onderdeel waarbij je een projection gebruikt vind ik het meest magisch. Ik begrijp in grove lijnen het idee, maar niet exact wat de formules onder water betekenen.
+
+Hieronder de code opgehakt in delen. 
+
+```javascript
+import { getData } from './fetchData.js';
+
+import { select, json, tsv, geoPath, geoMercator, zoom, event, scale } from "d3";
+import { feature } from 'topojson';
+
+const url ="https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-38/sparql";
+
+const query = `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+
+# tel de materiaalsoorten bij wapens
+SELECT ?title ?typeLabel ?long ?lat ?plaats (SAMPLE(?cho) as ?filtered)  (COUNT(?cho) AS ?choCount) WHERE {
+  # selecteer soorten wapens
+  <https://hdl.handle.net/20.500.11840/termmaster12445> skos:narrower ?type .
+  ?type skos:prefLabel ?typeLabel .
+
+  # geef objecten van een soort wapen
+  ?cho dc:title ?title.
+  ?cho edm:object ?type .
+	
+  
+  ?plaats skos:exactMatch/wgs84:lat ?lat . #
+  ?plaats skos:exactMatch/wgs84:long ?long .
+
+
+}
+
+LIMIT 10000`;
+
+
+getData(url, query).then(data => {
+  console.log(data.results.bindings)
+  initD3(data.results.bindings)
+  console.log(data)
+	return data;
+}) 
+
+
+
+function initD3(places){ ... }
+```
+
+Ik haal in de bovenstaande functie alle data op met een query en mijn endpoint. Ik heb mijn eigen module ingeladen die toegang heeft tot de rest van de nodige functies. Maar op het moment dat je een losse functie wilt gebruiken kun je ook die altijd importeren.
+
+* Paas de data aan de initD3 functie (zelf geschreven )
+
+
+```javascript
+const svg = select('svg');
+const projection = geoMercator(); 
+const pathGenerator = geoPath().projection(projection);
+const g = svg.append('g');
+
+  
+// Config
+  
+const legendLineheight = 18;
+  
+  
+// Data
+  
+const cats = places.map((entry) => {
+  return entry.typeLabel.value;
+});
+```
+
+Bovenaan staan een aantal configuratie dingen. 
+Het merendeel heb ik niet zelf geschreven.
+
+
+```javascript
+const colorscale = d3.scaleOrdinal()
+  .domain(cats)
+  .range(d3.schemeCategory10);
+
+g.append('path')
+  .attr('class', 'sphere')
+  .attr('d', pathGenerator({type: 'Sphere'}))
+
+	
+svg.call(zoom().on('zoom', () => {
+		g.attr('transform', event.transform);
+}));
+```
+
+## Legenda dankzij Ramon en Laurens
+Dankzij Ramon en Laurens is het mij gelukt om een legenda te maken. Wat er hieronder gebeurt is dat ik zelf een legendWrapper group maak waarin de legend van Laurens zijn voorbeeld in append. ```javascript .append()``` is een method om een nieuw element aan te maken en deze vervolgens te stoppen in het element waarop je de append method gebruikt.
+
+```javascript
+const legendWrapper = svg.append('g')
+  	.attr("class", "legend-group");
+  
+  legendWrapper.append("rect")
+        .attr("x", 5)
+	.attr("class", "legend-wrapper");
+
+  //Reference Laurens: https://vizhub.com/Razpudding/921ee6d44b634067a2649f738b6a3a6e
+  const legend = legendWrapper.selectAll(".legend")
+        .data(colorscale.domain())
+        .enter()
+  	.append("g")
+        .attr("class", "legend")
+        .attr("transform", function(d, i) { return "translate(0," + i * 20 + ")"; })
+
+
+        legend.append("rect")
+           .attr("x", 185 - 18)
+           .attr("width", 18)
+           .attr("height", 18)
+           .style("fill", colorscale);
+
+        legend.append("text")
+            .attr("x", 185 - 24)
+            .attr("y", 9)
+            .attr("dy", ".35em")
+  	    .attr("class", "legend-text")
+            .text(function(d) { return d; });
+  
+       legendWrapper
+            .style("transform", "translate(-200px, 203px)");
+       legendWrapper
+            .transition().duration(2000)
+  	    .style("transform", "translate(10px, 203px)");
+```
+
+## Complexere begrippen ontleed
+
+```javascript .attr() ``` hiermee kun je data en andere values meegeven aan attributen die je meegeeft aan het geselecteerde object.
+
+```javascript .enter() ``` voor data object  kun je vervolgens iets doen, bijv. het aanmaken van een circle per object wat ik nu doe.
+
+```javascript .domain()``` krijgt in dit geval alle categorieën mee.
+```javascript .range()``` zorgt ervoor dat er voor elke categorie een kleur meegegeven wordt. Ik geef range van d3.schemeColor10 mee.
+
+## Wat ik heb geprobeerd maar wat niet meer is gelukt
+Ik heb nog geprobeerd om titels toe te voegen aan de objecten. Dat is gelukt, alleen append ik het nu direct in het circle element wat waarschijnlijk niet wenselijk is. Ik wilde ervoor zorgen dat als je over een circle hovert, dat je de title van het object te zien krijgt als tooltip.
+
+## Styling zelf
+Ik heb zelf nog wat CSS toegevoegd om de kaart duister te maken. Op die manier valt de colorscale extra op en kan de gebruiker goed zien wat er gebeurt. Ook heb ik aan de legend een achtergrond toegevoegd. Dat was lastiger dan gedacht. Ik wilde eigenlijk de legend appenden in een group. Dat lukte wel, tot ik erachter kwam dat een group echt een group semantische waarde heeft en het niet zomaar iets is wat je kunt stylen. Toen ging ik een rect element appenden in de group waarin de legend ook zat om die als achtergrond te gebruiken, maar zo simpel zoals ik eerst dacht dat het kon, kon het dus blijkbaar niet.
