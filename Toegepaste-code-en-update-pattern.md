@@ -1,7 +1,304 @@
-* vizhub
-* local
-* parcel
-* d3 toegevoegde code
-* van lap naar modules
+### Vizhub naar local
+Aan het begin ben ik met d3 aan de slag gegaan binnen Vizhub. Het fijne van Vizhub is dat je snel je d3 hebt staan en dat je vervolgens los kan gaan en gelijk resultaat ziet. Maar ik merkte al snel dat de code editor niet werkte zoals ik gewend was. Daarom ben ik gaan kijken bij andere mensen wie er wel een niet lokaal werkte en hoe de mensen die lokaal werkte dat hadden aangepakt omdat Vizhub namelijk iets magisch doet. Namelijk het bundelen van al jouw JS files, imports, etc. Eyob vertelde dat als ik lokaal wilde gaan werken, een bundler moest inzetten. Ik begon met de bundler die hij gebruikte. Eyob gebruikte rollup als bundler. Maar bij mij wilde dat niet zo lekker gaan. Ramon ging de bundler ook gebruiken en toen kwamen we erachter dat het niet het geen doet wat wij hadden gehoopt dat het deed. Ja, daar kwamen we te laat achter, maar beter laat dan nooit. Wij hadden het idee dat rollup ervoor zorgde dat we ES6 imports konden gebruiken en dat rollup dit behapbaar zou maken voor alle browsers. Dus in de essentie, het omzetten van ES6 naar ES5 en vervolgens het bundelen van alle scripts. Maar toen kwamen we erachter dat het alleen de bestanden bundelt. 
+
+Dus ging ik een alternatief zoeken, want er moesten wel mensen zijn in de klas die dit probleem ook hadden ondervonden. Toen kwam ik bij Lennart uit die vertelde dat hij parcel gebruikte. Hij liet mij even zien dat de setup super makkelijk is en dat het precies doet wat ik nodig heb. Daarna werkte alles. Maar ik had nog geen rekening gehouden met de alle objecten die ik inlaad uit de modules van d3. Die deden namelijk vrij weinig, omdat ik mijn cdn nog in de index.html had staan.
+
+## D3 toegevoegde code
+
+## Extern gebruikte code
+```javascript
+// Two lines from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
+const projection = geoFahey();
+const pathGenerator = geoPath().projection(projection);
+```
+
+
+
+
+```javascript
+  const colorscale = d3.scaleOrdinal()
+    .domain(cats)
+    .range(d3.schemeCategory10);
+```
+
+
+```javascript
+// from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
+  g.append('path')
+    .attr('class', 'sphere')
+    .attr('d', pathGenerator({
+      type: 'Sphere'
+    }));
+```
+```javascript
+/* from example Curran Kelleher: https://www.youtube.com/watch?v=Qw6uAg3EO64&t=42s
+     Big credits to Lennart. Thanks to him I can put a limit on zooming and on zoom, 
+     the circles will scale according to a factor I couldn't figure out. 
+  */
+  svg.call(zoom().scaleExtent([1, 40]).on('zoom', () => {
+
+    g.attr('transform', event.transform);
+    let zoomLevel = d3.event.transform.k;
+    g.selectAll('circle').attr('r', (43 - zoomLevel) / 30);
+
+  }));
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+```javascript
+
+```
+
+## Eigen code
+
+```javascript
+
+
+getData(url, query).then(data => {
+  console.log(data)
+
+  initD3(data)
+
+  return data;
+})
+
+... 
+
+function initD3(places) {
+
+... hier gebeurt alles ...
+... misschien niet de meest elegante manier ... 
+
+}
+```
+
+```javascript
+
+ const weaponGroups = d3.nest()
+    .key(function (d) {
+      return d.weaponFunction;
+    })
+    .entries(places);
+```
+
+```javascript
+// More of my own stuff
+  function createSidebar() {
+    const sidebarWrapper = svg.append('g')
+      .attr("class", "sidebar-wrapper")
+      .style('transform', `translateX(${innerWidth - 400}px`)
+      .attr('height', window.innerHeight)
+      .attr('width', 400);
+
+    const sidebarWidth = sidebarWrapper.attr('width');
+    const sidebarHeight = sidebarWrapper.attr('height');
+
+    const sidebar = sidebarWrapper.append('rect')
+      .attr('class', 'sidebar')
+      .attr('height', sidebarHeight)
+      .attr('width', sidebarWidth);
+
+    const sidebarContent = sidebarWrapper.append('g')
+      .attr('id', 'content')
+      .style('transform', `translate(${30}px, ${40}px`)
+      .attr('height', sidebarHeight - 20)
+      .attr('width', sidebarWidth - 20);
+
+
+    // I append a title, yet leave it empty till it's updated by clicking on a circle
+    const title = sidebarContent.append('text')
+      .attr('id', 'title')
+      .text();
+    
+
+    const herkomstLand = sidebarContent.append('text')
+      .attr('id', 'heritage-country')
+      .text('Land van geografische herkomst:')
+      .style('transform', `translateY(${(sidebarHeight / 4) * 1.5}px)`);
+
+    const herkomstPlace = sidebarContent.append('text')
+      .attr('id', 'heritage-place')
+      .text('Plaats van geografische herkomst:')
+      .style('transform', `translateY(${(sidebarHeight / 3) * 1.5}px)`);
+
+    const img = sidebarContent.append('image')
+      .attr('class', 'img');
+  }
+
+
+
+  function selectData(category) {
+
+    // Wrote this myself.
+    const newArray = weaponGroups.filter(item => {
+      return item.key == category
+    }).reduce(item => item)
+
+    console.log(newArray)
+    drawCircles(newArray.values)
+
+    return;
+
+  }
+
+```
+
+Voor de legend heb ik inspiratie opgedaan van Laurens zijn scatterplot voorbeeld. Maar het moeilijkste gedeelte wat ik al had getackeld bij functional programming was het fixen van de colorscale 
+
+```javascript
+ function createLegend() {
+    
+    const legendWrapper = svg.append('g')
+      .attr("class", "legend");
+
+
+    legendWrapper
+      .append("rect")
+      .attr("x", 5)
+      .attr("class", "legend-wrapper");
+    // .on('click', console.log('f'));
+    let clickCount = 0;
+    const legendContainer = legendWrapper.append('g')
+      .attr('class', 'legend-container')
+      .attr('data-legend', 'container')
+      .on('click', function () {
+
+        // console.log(event.target)\
+
+        /* Event delegation (a little ugly, yet better than multiple eventlisteners)
+
+          Works pretty much the same way as a normal eventlistener (event), exept that the 
+          event object is available already within the eventlistener.
+
+          If the parent of all legend items it's data-legend value equals container,
+          I know I'm in the right place. Itemparent is the legend item it's parent group which holds
+          the text and the rect. That group contains the category and I can put an active class on it.
+
+        */
+        const upperParent = event.target.parentNode.parentNode.dataset.legend;
+
+
+        if (upperParent === 'container') {
+          const itemParent = event.target.parentNode;
+
+          legendContainer.selectAll('.legend-item')
+            .classed('active', false)
+            .attr('class', 'legend-item');
+
+          // if(clickCount % 2 === 0){
+          //   console.log('fefefef')
+          itemParent.classList.add('active');
+          //   clickCount++;
+          // }else{
+          //   clickCount = 0;
+          //   console.log('yeaa?')
+          //   itemParent.classList.remove('active');  
+          // }
+
+          // Call function and give category name of the legend-item group as argument
+          selectData(itemParent.dataset.category)
+        }
+
+
+      })
+
+    const legend = legendContainer.selectAll(".legend")
+      .data(colorscale.domain())
+      .enter()
+      .append("g")
+      .attr("class", "legend-item")
+      .attr('data-category', d => d)
+      .attr("transform", function (d, i) {
+        return "translate(0," + i * 35 + ")";
+      })
+      .on('click', function () {
+        // selectData(d3.event.target.parentNode.dataset.category)
+        // console.log(d)
+      })
+
+    legend.append("rect")
+      .attr("x", 185 - 18)
+      .attr("width", 18)
+      .attr("height", 18)
+      .style("fill", colorscale);
+
+    legend.append("text")
+      .attr("x", 185 - 24)
+      .attr("y", 9)
+      .attr("dy", ".35em")
+      .attr("class", "legend-text")
+
+      .text(function (d) {
+        return capatalize(d);
+      })
+
+    legendWrapper
+      .style("transform", "translate(-200px, 203px)");
+    legendWrapper
+      .transition().duration(2000)
+      .style("transform", "translate(10px, 203px)");
+
+  }
+```
+
+```javascript
+
+```
+
 * update pattern
 * enter exit() 
